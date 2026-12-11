@@ -4,9 +4,20 @@ import { getCollection } from 'astro:content';
 import Hero from '../components/sections/Hero.astro';
 import Poster from '../components/ui/Poster.astro';
 import ProjectListing from '../layouts/ProjectListing.astro';
+import {
+  formatNoteDate,
+  getNotePath,
+  getPublishedNotes,
+  getReadingTime,
+} from '../lib/notes';
 import { groupProjectsByStatus } from '../lib/projects';
 
 const projects = groupProjectsByStatus(await getCollection('projects'));
+const [latestNote] = getPublishedNotes(await getCollection('notes'));
+const readingTime = getReadingTime(latestNote?.body ?? '');
+const latestDescription = latestNote
+  ? `${latestNote.data.summary} ${formatNoteDate(latestNote.data.date)}${readingTime ? ` · ${readingTime} min read` : ''}`
+  : 'The latest note will appear here once it is published.';
 ---
 
 <ProjectListing
@@ -26,8 +37,9 @@ const projects = groupProjectsByStatus(await getCollection('projects'));
   <Poster
     slot="note"
     id="latest-note"
-    title="TODO: Latest note"
-    description="The latest note will appear here once it is published."
+    title={latestNote?.data.title ?? 'TODO: Latest note'}
+    description={latestDescription}
+    href={latestNote ? getNotePath(latestNote.id) : ''}
     variant="support"
     kind="note"
     sticker="Latest note"

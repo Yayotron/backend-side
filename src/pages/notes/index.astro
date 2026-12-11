@@ -1,0 +1,89 @@
+---
+import { getCollection } from 'astro:content';
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  formatNoteDate,
+  getNotePath,
+  getPublishedNotes,
+} from '../../lib/notes';
+
+const notes = getPublishedNotes(await getCollection('notes'));
+---
+
+<BaseLayout
+  title="Notes | Víctor Mars"
+  description="Notes on backend engineering and cloud architecture by Víctor Mars."
+  name="Víctor Mars"
+>
+  <h1>Notes</h1>
+  {notes.length ? (
+    <ul class="notes">
+      {notes.map(({ id, data }) => (
+        <li>
+          <h2>
+            <a href={getNotePath(id)}>{data.title}</a>
+          </h2>
+          <p>{data.summary}</p>
+          <div class="meta">
+            {data.tag} ·{' '}
+            <time datetime={data.date.toISOString()}>
+              {formatNoteDate(data.date)}
+            </time>
+          </div>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="empty">No notes have been published yet.</p>
+  )}
+  <p>
+    <a href="/rss.xml">Subscribe via RSS</a>
+  </p>
+</BaseLayout>
+
+<style>
+  h1 {
+    margin-block: var(--space-30) var(--space-26);
+  }
+
+  .notes,
+  .empty {
+    border-block-start: var(--border-heavy);
+  }
+
+  .notes {
+    padding: 0;
+    list-style: none;
+  }
+
+  .notes li,
+  .empty {
+    padding-block: var(--space-16);
+    border-block-end: var(--border-hairline);
+    overflow-wrap: anywhere;
+  }
+
+  .notes h2 {
+    font-family: var(--font-body);
+    font-size: var(--text-note-row);
+    font-weight: var(--weight-bold);
+    letter-spacing: normal;
+    line-height: var(--leading-heading);
+  }
+
+  .notes p {
+    margin-block: var(--space-6);
+  }
+
+  .meta {
+    color: var(--color-mute);
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 900px) {
+    h1 {
+      font-size: var(--text-section-mobile);
+    }
+  }
+</style>

@@ -1,0 +1,180 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+import { formatNoteDate, getNotePath } from '../lib/notes';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  summary: string;
+  tag: string;
+  date: Date;
+  readingTime: number;
+  draft?: boolean;
+  moreNotes: readonly CollectionEntry<'notes'>[];
+}
+
+const {
+  title,
+  summary,
+  tag,
+  date,
+  readingTime,
+  draft = false,
+  moreNotes,
+} = Astro.props;
+---
+
+<BaseLayout
+  title={`${title} | Notes`}
+  description={summary}
+  name="Víctor Mars"
+  fullWidth
+>
+  <article>
+    <header class="band">
+      <div class="container">
+        <p class="meta">
+          {draft && <>Draft preview · </>}
+          {tag} ·{' '}
+          <time datetime={date.toISOString()}>{formatNoteDate(date)}</time>
+          {readingTime > 0 && <> · {readingTime} min read</>}
+        </p>
+        <h1>{title}</h1>
+      </div>
+    </header>
+    <div class="container reading">
+      <div class="prose">
+        <p class="dek">{summary}</p>
+        <slot />
+      </div>
+      <aside aria-labelledby="more-notes">
+        <h2 id="more-notes">More notes</h2>
+        {moreNotes.length ? (
+          <ul>
+            {moreNotes.map(({ id, data }) => (
+              <li>
+                <a href={getNotePath(id)}>{data.title}</a>
+                <time datetime={data.date.toISOString()}>
+                  {formatNoteDate(data.date)}
+                </time>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>No other notes have been published yet.</p>
+        )}
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .band {
+    padding-block: var(--space-60) var(--space-56);
+    border-block: var(--border);
+    background: var(--color-accent);
+  }
+
+  .meta {
+    margin-block: 0 var(--space-22);
+    font-weight: var(--weight-bold);
+  }
+
+  .meta time {
+    white-space: nowrap;
+  }
+
+  h1 {
+    max-width: var(--measure-note-title);
+    font-size: var(--text-note-title);
+    line-height: var(--leading-note-title);
+    overflow-wrap: anywhere;
+  }
+
+  .reading {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--space-70);
+    margin-block-start: var(--space-56);
+  }
+
+  .prose {
+    font-size: var(--text-article);
+    line-height: var(--leading-article);
+    overflow-wrap: anywhere;
+  }
+
+  .prose > :global(p) {
+    max-width: var(--measure-article);
+    margin-block: 0 var(--space-20);
+  }
+
+  .dek {
+    font-size: var(--text-dek);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-lede);
+  }
+
+  .prose > :global(h2) {
+    margin-block: var(--space-44) var(--space-14);
+    line-height: var(--leading-heading);
+  }
+
+  .prose :global(pre) {
+    max-width: 100%;
+    padding: var(--space-16);
+    overflow-x: auto;
+    border: var(--border);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    box-shadow: var(--shadow-idea);
+    font-size: var(--text-sm);
+    white-space: pre-wrap;
+  }
+
+  .prose :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  aside h2 {
+    padding-block-end: var(--space-10);
+    border-block-end: var(--border-heavy);
+    font-size: var(--text-more-notes);
+  }
+
+  aside ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  aside li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-20);
+    padding-block: var(--space-16);
+    border-block-end: var(--border-hairline);
+  }
+
+  aside a {
+    font-size: var(--text-note-row);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-lede);
+    overflow-wrap: anywhere;
+  }
+
+  aside time {
+    color: var(--color-mute);
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 900px) {
+    .reading {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-40);
+    }
+  }
+</style>

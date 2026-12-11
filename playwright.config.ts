@@ -20,10 +20,18 @@ export default defineConfig({
       use: { viewport: { width: 390, height: 844 } },
     },
   ],
-  webServer: {
-    command: 'pnpm preview --host 127.0.0.1 --port 4325',
-    url: 'http://127.0.0.1:4325',
-    reuseExistingServer: false,
-    timeout: 60_000,
-  },
+  webServer: [
+    {
+      command: 'astro preview --host 127.0.0.1 --port 4325',
+      url: 'http://127.0.0.1:4325',
+      reuseExistingServer: false,
+      timeout: 120_000,
+    },
+    {
+      command: 'astro dev --host 127.0.0.1 --port 4326 --ignore-lock',
+      url: 'http://127.0.0.1:4326/notes/latency-budget/',
+      reuseExistingServer: false,
+      timeout: 120_000,
+    },
+  ],
 });

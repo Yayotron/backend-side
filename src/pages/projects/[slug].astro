@@ -9,6 +9,11 @@ import Panel from '../../components/ui/Panel.astro';
 import Sticker from '../../components/ui/Sticker.astro';
 import TargetList from '../../components/ui/TargetList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  formatNoteDate,
+  getNotePath,
+  getPublishedNotes,
+} from '../../lib/notes';
 import { getProjectDiagram } from '../../lib/projects';
 
 interface Props {
@@ -29,6 +34,15 @@ const { project } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
 const diagram = getProjectDiagram(project);
+const relatedNotes =
+  data.status === 'in-progress'
+    ? getPublishedNotes(
+        await getCollection(
+          'notes',
+          (note) => note.data.project === project.id,
+        ),
+      )
+    : [];
 ---
 
 <BaseLayout
@@ -117,7 +131,20 @@ const diagram = getProjectDiagram(project);
               <p>TODO: Confirm the technology stack.</p>
             )}
             <h2>Notes</h2>
-            <p>Related notes will appear here once published.</p>
+            {relatedNotes.length ? (
+              <ul class="related">
+                {relatedNotes.map(({ id, data }) => (
+                  <li>
+                    <a href={getNotePath(id)}>{data.title}</a>
+                    <time datetime={data.date.toISOString()}>
+                      {formatNoteDate(data.date)}
+                    </time>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>Related notes will appear here once published.</p>
+            )}
           </>
         )}
       </div>
@@ -190,6 +217,26 @@ const diagram = getProjectDiagram(project);
     gap: var(--space-6);
     padding: 0;
     list-style: none;
+  }
+
+  .related {
+    padding: 0;
+    border-block-start: var(--border-heavy);
+    list-style: none;
+  }
+
+  .related li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-6) var(--space-20);
+    padding-block: var(--space-16);
+    border-block-end: var(--border-hairline);
+  }
+
+  .related time {
+    color: var(--color-mute);
+    font-size: var(--text-sm);
   }
 
   .delivered {

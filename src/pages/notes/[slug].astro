@@ -1,0 +1,41 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+
+import NoteLayout from '../../layouts/NoteLayout.astro';
+import {
+  getPublishedNotes,
+  getReadingTime,
+  isNoteVisible,
+} from '../../lib/notes';
+
+interface Props {
+  note: CollectionEntry<'notes'>;
+  moreNotes: readonly CollectionEntry<'notes'>[];
+}
+
+export async function getStaticPaths(): Promise<
+  { params: { slug: string }; props: Props }[]
+> {
+  const notes = await getCollection('notes');
+  const published = getPublishedNotes(notes);
+
+  return notes
+    .filter((note) => isNoteVisible(note, import.meta.env.PROD))
+    .map((note) => ({
+      params: { slug: note.id },
+      props: {
+        note,
+        moreNotes: published.filter(({ id }) => id !== note.id).slice(0, 3),
+      },
+    }));
+}
+
+const { note, moreNotes } = Astro.props;
+const { Content } = await render(note);
+const readingTime = getReadingTime(note.body ?? '');
+---
+
+<NoteLayout {...note.data} {readingTime} {moreNotes}>
+  <Content />
+</NoteLayout>

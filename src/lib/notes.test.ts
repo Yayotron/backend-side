@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { getReadingTime, isNoteVisible, sortNotesNewestFirst } from './notes';
+import {
+  formatNoteDate,
+  getPublishedNotes,
+  getReadingTime,
+  isNoteVisible,
+  sortNotesNewestFirst,
+} from './notes';
 
 const published = { data: { date: new Date('2026-01-01'), draft: false } };
 const draft = { data: { date: new Date('2026-02-01'), draft: true } };
@@ -28,6 +34,18 @@ describe('getReadingTime', () => {
     const minute = 'word '.repeat(200);
     expect(getReadingTime(minute)).toBe(1);
     expect(getReadingTime(`${minute}extra`)).toBe(2);
+  });
+
+  it('lists only published notes, newest first', () => {
+    const newest = { data: { date: new Date('2026-03-01'), draft: false } };
+    expect(getPublishedNotes([published, draft, newest])).toEqual([
+      newest,
+      published,
+    ]);
+  });
+
+  it('formats a note date as a UTC calendar day', () => {
+    expect(formatNoteDate(new Date('2026-01-01T23:59:59Z'))).toBe('1 Jan 2026');
   });
 
   it('ignores punctuation and blank space when counting words', () => {
