@@ -14,7 +14,7 @@ const diagram = z.object({
       label: text,
       width: z.number().positive(),
       height: z.number().positive(),
-      highlight: z.boolean().optional(),
+      highlight: z.boolean().default(false),
     }),
   ),
   edges: z.array(

@@ -9,6 +9,7 @@ interface Props {
   tags: readonly string[];
   metrics: readonly { value: string; label: string }[];
   links?: readonly { label: string; url: string }[];
+  detailHref?: string;
 }
 
 const {
@@ -19,6 +20,7 @@ const {
   tags,
   metrics,
   links = [],
+  detailHref = '',
 } = Astro.props;
 ---
 
@@ -29,15 +31,18 @@ const {
   </div>
   <div>
     <p>
-      <strong>{title}</strong> {description}
+      <strong>{detailHref ? <a href={detailHref}>{title}</a> : title}</strong>{' '}
+      {description}
     </p>
-    <ul class="tags" aria-label="Technologies">
-      {tags.map((tag) => (
-        <li>
-          <Chip label={tag} />
-        </li>
-      ))}
-    </ul>
+    {tags.length > 0 && (
+      <ul class="tags" aria-label="Technologies">
+        {tags.map((tag) => (
+          <li>
+            <Chip label={tag} />
+          </li>
+        ))}
+      </ul>
+    )}
     {links.length > 0 && (
       <ul class="links" aria-label="Project links">
         {links.map((link) => (
@@ -50,13 +55,15 @@ const {
       </ul>
     )}
   </div>
-  <ul class="metrics" aria-label="Results">
-    {metrics.map((metric) => (
-      <li>
-        {metric.value} {metric.label}
-      </li>
-    ))}
-  </ul>
+  {metrics.length > 0 && (
+    <ul class="metrics" aria-label="Results">
+      {metrics.map((metric) => (
+        <li>
+          {metric.value} {metric.label}
+        </li>
+      ))}
+    </ul>
+  )}
 </article>
 
 <style>

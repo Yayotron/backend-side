@@ -1,11 +1,35 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+import Hero from '../components/sections/Hero.astro';
+import Poster from '../components/ui/Poster.astro';
+import ProjectListing from '../layouts/ProjectListing.astro';
+import { groupProjectsByStatus } from '../lib/projects';
+
+const projects = groupProjectsByStatus(await getCollection('projects'));
 ---
 
-<BaseLayout
-  title="Portfolio | Setup"
-  description="This portfolio is being prepared. Project content will be added later."
+<ProjectListing
+  title="Víctor Mars | Portfolio"
+  description="Backend and cloud architecture projects by Víctor Mars."
+  progressCaption="Posters for what I am building now"
+  inProgress={projects['in-progress']}
+  delivered={projects.delivered}
 >
-  <h1>Portfolio</h1>
-  <p>TODO: Add the approved portfolio content.</p>
-</BaseLayout>
+  <Hero
+    slot="intro"
+    nameLines={['Víctor', 'Mars']}
+    description="A portfolio of backend and cloud architecture, from delivered projects to early ideas."
+    role="Backend and cloud architect"
+    caption="TODO: Confirm current role and location"
+  />
+  <Poster
+    slot="note"
+    id="latest-note"
+    title="TODO: Latest note"
+    description="The latest note will appear here once it is published."
+    variant="support"
+    kind="note"
+    sticker="Latest note"
+  />
+</ProjectListing>

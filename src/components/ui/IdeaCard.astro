@@ -6,15 +6,16 @@ interface Props {
   pitch: string;
   market: string;
   stage: 'researching' | 'refining';
+  href?: string;
 }
 
-const { title, pitch, market, stage } = Astro.props;
+const { title, pitch, market, stage, href = '' } = Astro.props;
 const stages = { researching: 'Researching', refining: 'Refining' };
 ---
 
 <article class="idea-card">
   <Chip label={stages[stage]} variant="stage" />
-  <h3>{title}</h3>
+  <h3>{href ? <a {href}>{title}</a> : title}</h3>
   <p>{pitch}</p>
   <p class="market">{market}</p>
 </article>
@@ -32,6 +33,14 @@ const stages = { researching: 'Researching', refining: 'Refining' };
   h3 {
     margin-bottom: var(--space-12);
     font-size: var(--text-idea-title);
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  h3 a:hover {
+    text-decoration: underline;
   }
 
   p {

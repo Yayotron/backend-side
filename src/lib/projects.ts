@@ -1,6 +1,36 @@
 import type { CollectionEntry } from 'astro:content';
 
+import {
+  gatewayDescription,
+  gatewayEdges,
+  gatewayNodes,
+} from './component-examples';
+import type { DiagramEdge, DiagramNode } from './diagram';
+
 type Status = CollectionEntry<'projects'>['data']['status'];
+
+interface ProjectDiagram {
+  title: string;
+  description: string;
+  nodes: readonly DiagramNode[];
+  edges: readonly DiagramEdge[];
+}
+
+export function getProjectDiagram({
+  id,
+  data,
+}: CollectionEntry<'projects'>): ProjectDiagram | undefined {
+  if (data.status !== 'in-progress') return undefined;
+  if (data.diagram) return data.diagram;
+  if (id !== 'model-gateway') return undefined;
+
+  return {
+    title: 'Illustrative Model gateway architecture',
+    description: gatewayDescription,
+    nodes: gatewayNodes,
+    edges: gatewayEdges,
+  };
+}
 
 export function groupProjectsByStatus<T extends { data: { status: Status } }>(
   projects: readonly T[],
