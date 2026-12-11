@@ -1,0 +1,23 @@
+---
+title: Designing for under 10 ms end to end
+date: '2026-11-12'
+summary: An example of allocating and testing a latency budget before committing to an architecture.
+tag: Architecture
+draft: true
+---
+
+TODO: Confirm the publication date and review this sample before publishing. The frontmatter date comes from the design reference; the ten-millisecond budget is illustrative, not a measured result.
+
+## Start with the budget, not the architecture
+
+Trace a request from ingress to the point where a result is available. Set aside part of the budget for parsing, validation, the business rule, and publishing. Leave room for variability. Treat each allocation as an assumption that the first measurements can challenge.
+
+## Keep the hot path small
+
+Identify work that can happen before a request arrives or after the response goes out. For each remaining dependency, decide what the caller should get if it takes longer than its share of the budget.
+
+## Measure percentiles, not just averages
+
+Measure end-to-end latency under representative load. Use per-hop percentiles to investigate where slow requests spend their time rather than adding those percentiles together to estimate the end-to-end result.
+
+TODO: Add any approved measurements, reference links, and related project.
