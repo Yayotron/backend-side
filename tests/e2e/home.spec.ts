@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-test('the placeholder page loads without accessibility violations', async ({
+test('the home page loads without accessibility violations', async ({
   page,
 }) => {
   const fontUrls: string[] = [];
@@ -14,7 +14,7 @@ test('the placeholder page loads without accessibility violations', async ({
   const response = await page.goto('/');
 
   expect(response?.status()).toBe(200);
-  await expect(page).toHaveTitle('Portfolio | Setup');
+  await expect(page).toHaveTitle('Víctor Mars | Portfolio');
   await expect(page.getByRole('banner')).toHaveCount(1);
   await expect(
     page.getByRole('navigation', { name: 'Main navigation' }),
@@ -28,11 +28,16 @@ test('the placeholder page loads without accessibility violations', async ({
   await expect(
     page
       .getByRole('main')
-      .getByRole('heading', { name: 'Portfolio', exact: true }),
+      .getByRole('heading', { name: 'Víctor Mars', exact: true }),
   ).toBeVisible();
+  const latestNote = page.locator('#latest-note');
   await expect(
-    page.getByText('TODO: Add the approved portfolio content.'),
+    latestNote.getByRole('heading', { name: 'TODO: Latest note' }),
   ).toBeVisible();
+  await expect(latestNote.getByRole('link')).toHaveCount(0);
+  await expect(
+    page.getByText('Designing for under 10 ms end to end'),
+  ).toHaveCount(0);
   await expect(page.locator('script')).toHaveCount(0);
 
   const fontsLoaded = await page.evaluate(async () => {
@@ -76,24 +81,24 @@ test('keyboard users can skip the navigation', async ({ page }) => {
   await expect(page.getByRole('main')).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(
-    page.getByRole('contentinfo').getByRole('link', { name: 'GitHub' }),
+    page.getByRole('main').getByRole('link', { name: 'Model gateway' }),
   ).toBeFocused();
 });
 
 test.describe('without browser JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('the placeholder content remains visible', async ({ page }) => {
+  test('the home content remains visible', async ({ page }) => {
     await page.goto('/');
 
     await expect(
       page.getByRole('main').getByRole('heading', {
-        name: 'Portfolio',
+        name: 'Víctor Mars',
         exact: true,
       }),
     ).toBeVisible();
     await expect(
-      page.getByText('TODO: Add the approved portfolio content.'),
+      page.getByRole('link', { name: 'Model gateway' }),
     ).toBeVisible();
   });
 });

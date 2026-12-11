@@ -16,9 +16,15 @@ interface Props {
   title: string;
   description: string;
   name?: string;
+  fullWidth?: boolean;
 }
 
-const { title, description, name = 'TODO: Name' } = Astro.props;
+const {
+  title,
+  description,
+  name = 'TODO: Name',
+  fullWidth = false,
+} = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 ---
 
@@ -58,7 +64,11 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
       Skip to content
     </a>
     <SiteHeader {name} />
-    <main id="main-content" class="container" tabindex="-1">
+    <main
+      id="main-content"
+      class:list={{ container: !fullWidth }}
+      tabindex="-1"
+    >
       <slot />
     </main>
     <SiteFooter {name} />

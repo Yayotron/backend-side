@@ -1,8 +1,8 @@
 # Portfolio
 
 A static Astro site with reusable design components at `/dev/components` and
-typed project and note collections. The home page still shows TODO content;
-complete pages belong to later phases.
+typed project and note collections. The home and project pages use sample
+content with visible TODOs; public Notes pages come in Phase 5.
 
 ## Setup
 
@@ -49,7 +49,7 @@ pnpm e2e
 
 Playwright starts and stops its own preview server on `127.0.0.1:4325`.
 It does not reuse an existing server. Axe scans run with browser JavaScript enabled.
-A separate test checks that the placeholder works with JavaScript disabled.
+A separate test checks that the home page works with JavaScript disabled.
 
 ## Project rules
 
@@ -104,7 +104,6 @@ blocks clip visual labels, as in the reference.
 Additional tokens cover values already present in the fixed references.
 The mobile section-heading scale and tighter panel padding follow the reference's
 mobile patch. DM Sans 500 is loaded locally for the medium-weight reference text.
-The home page is deliberately unchanged until the page-building phase.
 
 ## Phase 3 content
 
@@ -117,6 +116,14 @@ When building the Notes pages and feed, use `isNoteVisible` with
 `import.meta.env.PROD` before generating any public lists or routes. Astro still
 loads and validates drafts; leaving them out of the generated routes also keeps
 them out of the sitemap.
+
+## Phase 4 pages
+
+The home and Projects pages share the in-progress and delivered sections.
+Project detail pages use a split layout for in-progress projects and ideas, or a
+single-column layout for delivered projects. The home page keeps an unlinked
+Latest note poster until Notes launches, and the header's Notes link points
+to that placeholder in the meantime.
 
 ## CI and deployment
 

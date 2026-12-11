@@ -24,6 +24,7 @@
   --text-poster-title: clamp(2.125rem, 3.9vw, 3.5rem);
   --text-client: clamp(2.125rem, 3.8vw, 3.375rem);
   --text-poster-page: clamp(4.375rem, 9vw, 8.75rem);
+  --text-poster-page-mobile: clamp(3.5rem, 17vw, 8.75rem);
   --text-note-title: clamp(4rem, 9.4vw, 8.875rem);
   --text-pull: clamp(2.375rem, 4.4vw, 3.875rem);
 
@@ -88,6 +89,9 @@
   --space-34: 2.125rem;
   --space-40: 2.5rem;
   --space-44: 2.75rem;
+  --space-48: 3rem;
+  --space-56: 3.5rem;
+  --space-60: 3.75rem;
   --space-70: 4.375rem;
   --space-84: 5.25rem;
   --border-hairline: 1px solid var(--color-ink);
@@ -104,6 +108,7 @@
   --measure-hero: 21em;
   --measure-poster: 20em;
   --measure-article: 34em;
+  --measure-case-study: 40em;
   --measure-quote: 12em;
   --tilt-sticker: 4deg;
   --tilt-project: -3deg;

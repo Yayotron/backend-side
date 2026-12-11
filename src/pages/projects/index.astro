@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+
+import IdeaCard from '../../components/ui/IdeaCard.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import ProjectListing from '../../layouts/ProjectListing.astro';
+import { groupProjectsByStatus } from '../../lib/projects';
+
+const projects = groupProjectsByStatus(await getCollection('projects'));
+---
+
+<ProjectListing
+  title="Projects | Víctor Mars"
+  description="Delivered projects, work in progress, and early ideas."
+  progressCaption={`${projects['in-progress'].length} projects`}
+  inProgress={projects['in-progress']}
+  delivered={projects.delivered}
+>
+  <h1 class="page-title" slot="intro">
+    Projects
+  </h1>
+  <section class="ideas" aria-label="Ideas">
+    <SectionHeading title="Ideas" caption="Not built yet" />
+    <div class="cards">
+      {projects.idea.map(
+        ({ id, data }) =>
+          data.status === 'idea' && (
+            <IdeaCard
+              title={data.title}
+              pitch={data.summary}
+              market={data.market}
+              stage={data.stage}
+              href={`/projects/${id}/`}
+            />
+          ),
+      )}
+    </div>
+  </section>
+</ProjectListing>
+
+<style>
+  .page-title {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .ideas {
+    margin-block-start: var(--space-84);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+    padding-inline-end: var(--space-8);
+  }
+
+  @media (max-width: 900px) {
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

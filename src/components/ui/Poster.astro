@@ -5,7 +5,7 @@ interface Props {
   id: string;
   title: string;
   description: string;
-  href: string;
+  href?: string;
   variant?: 'primary' | 'accent' | 'support';
   kind?: 'project' | 'note';
   sticker?: string;
@@ -15,19 +15,23 @@ const {
   id,
   title,
   description,
-  href,
+  href = '',
   variant = 'primary',
   kind = 'project',
   sticker = '',
 } = Astro.props;
 ---
 
-<article class:list={['poster', variant, kind]}>
+<article {id} class:list={['poster', variant, kind]}>
   {sticker && <Sticker label={sticker} />}
   <h3 id={`${id}-title`}>
-    <a {href} aria-describedby={`${id}-description`}>
-      {title}
-    </a>
+    {href ? (
+      <a {href} aria-describedby={`${id}-description`}>
+        {title}
+      </a>
+    ) : (
+      title
+    )}
   </h3>
   {Astro.slots.has('default') && (
     <div class="visual">
