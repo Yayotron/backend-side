@@ -1,8 +1,8 @@
 # Portfolio
 
-A static Astro site. Phase 2 adds reusable design components and a review page at
-`/dev/components`. The home page still shows TODO content. Content collections
-and complete pages belong to later phases.
+A static Astro site with reusable design components at `/dev/components` and
+typed project and note collections. The home page still shows TODO content;
+complete pages belong to later phases.
 
 ## Setup
 
@@ -105,6 +105,18 @@ Additional tokens cover values already present in the fixed references.
 The mobile section-heading scale and tighter panel padding follow the reference's
 mobile patch. DM Sans 500 is loaded locally for the medium-weight reference text.
 The home page is deliberately unchanged until the page-building phase.
+
+## Phase 3 content
+
+Project and note MDX files live in `src/content/`. The filename becomes the entry
+ID, and `src/content.config.ts` validates frontmatter during the build. Missing
+or unconfirmed content is marked with visible TODOs. The latency-budget note is
+a draft, and its date is a design fixture, not a publication date.
+
+When building the Notes pages and feed, use `isNoteVisible` with
+`import.meta.env.PROD` before generating any public lists or routes. Astro still
+loads and validates drafts; leaving them out of the generated routes also keeps
+them out of the sitemap.
 
 ## CI and deployment
 
