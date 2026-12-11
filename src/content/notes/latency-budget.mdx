@@ -6,18 +6,36 @@ tag: Architecture
 draft: true
 ---
 
+import BudgetBar from '../../components/ui/BudgetBar.astro';
+import PullQuote from '../../components/ui/PullQuote.astro';
+import { budgetSegments } from '../../lib/component-examples';
+
 TODO: Confirm the publication date and review this sample before publishing. The frontmatter date comes from the design reference; the ten-millisecond budget is illustrative, not a measured result.
 
 ## Start with the budget, not the architecture
 
 Trace a request from ingress to the point where a result is available. Set aside part of the budget for parsing, validation, the business rule, and publishing. Leave room for variability. Treat each allocation as an assumption that the first measurements can challenge.
 
+<BudgetBar
+  label="Illustrative latency budget"
+  segments={budgetSegments}
+  caption="Example allocations in milliseconds, not a measured result."
+/>
+
 ## Keep the hot path small
 
 Identify work that can happen before a request arrives or after the response goes out. For each remaining dependency, decide what the caller should get if it takes longer than its share of the budget.
 
+<PullQuote text="Treat every allocation as a hypothesis. Measure the path to find which one to revisit." />
+
 ## Measure percentiles, not just averages
 
 Measure end-to-end latency under representative load. Use per-hop percentiles to investigate where slow requests spend their time rather than adding those percentiles together to estimate the end-to-end result.
+
+```ts
+const budgetMs = 10;
+const remainingMs = (elapsedMs: number): number =>
+  Math.max(0, budgetMs - elapsedMs);
+```
 
 TODO: Add any approved measurements, reference links, and related project.

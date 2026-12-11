@@ -2,7 +2,7 @@
 
 A static Astro site with reusable design components at `/dev/components` and
 typed project and note collections. The home and project pages use sample
-content with visible TODOs; public Notes pages come in Phase 5.
+content with visible TODOs. Notes and RSS list only published entries.
 
 ## Setup
 
@@ -47,8 +47,9 @@ pnpm build
 pnpm e2e
 ```
 
-Playwright starts and stops its own preview server on `127.0.0.1:4325`.
-It does not reuse an existing server. Axe scans run with browser JavaScript enabled.
+Playwright starts and stops its own production preview on `127.0.0.1:4325` and
+development server on `127.0.0.1:4326` for the draft preview test. It does not
+reuse existing servers. Axe scans run with browser JavaScript enabled.
 A separate test checks that the home page works with JavaScript disabled.
 
 ## Project rules
@@ -112,25 +113,33 @@ ID, and `src/content.config.ts` validates frontmatter during the build. Missing
 or unconfirmed content is marked with visible TODOs. The latency-budget note is
 a draft, and its date is a design fixture, not a publication date.
 
-When building the Notes pages and feed, use `isNoteVisible` with
-`import.meta.env.PROD` before generating any public lists or routes. Astro still
-loads and validates drafts; leaving them out of the generated routes also keeps
-them out of the sitemap.
+Astro loads and validates drafts but does not generate production pages for
+them. Public lists and the feed exclude drafts even during development.
 
 ## Phase 4 pages
 
 The home and Projects pages share the in-progress and delivered sections.
 Project detail pages use a split layout for in-progress projects and ideas, or a
 single-column layout for delivered projects. The home page keeps an unlinked
-Latest note poster until Notes launches, and the header's Notes link points
-to that placeholder in the meantime.
+Latest note poster until the first note is published.
+
+## Phase 5 Notes
+
+The public index is `/notes/` and the feed is `/rss.xml`. To preview the sample
+draft locally, run `pnpm dev` and open `/notes/latency-budget/` directly. Its
+date is a design reference, not a publication date. Give new notes an approved
+date and leave `draft: true` in their frontmatter until they are ready to publish.
+
+Use fenced code blocks for Astro's built-in highlighting. MDX notes can import
+`BudgetBar` and `PullQuote` from `src/components/ui/`; the sample shows both.
+RSS uses Astro's local origin until the production `site` URL is configured.
 
 ## CI and deployment
 
 `.github/workflows/ci.yml` runs install, checks, unit tests, build, and browser tests
 on pull requests and pushes to `main`. No deployment workflow is included yet.
 
-MDX and sitemap integrations are registered; RSS support is installed for Phase 5.
+MDX and sitemap integrations are registered, and the RSS feed uses `@astrojs/rss`.
 The sitemap integration reports a warning until a real `site` URL is set in
 `astro.config.ts`. The placeholder is marked `noindex`, and its canonical URL
 uses the local request origin until `site` is configured.

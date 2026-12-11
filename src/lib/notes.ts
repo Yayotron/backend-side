@@ -17,6 +17,29 @@ export function isNoteVisible(
   return !production || !note.data.draft;
 }
 
+export function getPublishedNotes<T extends { data: NoteMetadata }>(
+  notes: readonly T[],
+): T[] {
+  return sortNotesNewestFirst(
+    notes.filter((note) => isNoteVisible(note, true)),
+  );
+}
+
+const dateFormatter = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+export function formatNoteDate(date: Date): string {
+  return dateFormatter.format(date);
+}
+
+export function getNotePath(id: string): string {
+  return `/notes/${id}/`;
+}
+
 const wordsPerMinute = 200;
 const wordSegmenter = new Intl.Segmenter('en', { granularity: 'word' });
 
