@@ -5,7 +5,7 @@ import ArchDiagram from '../components/diagrams/ArchDiagram.astro';
 import ClientRow from '../components/sections/ClientRow.astro';
 import Poster from '../components/ui/Poster.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
-import { getProjectDiagram } from '../lib/projects';
+import { getProjectDiagram, sortByOrder } from '../lib/projects';
 import { sitePath } from '../lib/site';
 import BaseLayout from './BaseLayout.astro';
 
@@ -67,17 +67,18 @@ const {
     </div>
   </section>
 
-  <section class="delivered" aria-label="Delivered">
+  <section class="delivered" aria-label="Client work">
     <SectionHeading
-      title="Delivered"
+      title="Client work"
       caption={`${delivered.length} projects`}
     />
     <div class="rows">
-      {delivered.map(
+      {sortByOrder(delivered).map(
         ({ id, data }) =>
           data.status === 'delivered' && (
             <ClientRow
               client={data.client.name}
+              role={data.role}
               years={data.years}
               title={data.title}
               description={data.summary}

@@ -1,8 +1,9 @@
 # Portfolio
 
 A static Astro site with reusable design components at `/backend-side/dev/components/` and
-typed project and note collections. The home and project pages use sample
-content with visible TODOs. Notes and RSS list only published entries.
+typed project and note collections. Client work and contact details are real;
+in-progress projects, ideas and notes are still sample content with visible TODOs.
+Notes and RSS list only published entries.
 
 ## Setup
 
@@ -82,9 +83,8 @@ The original design tokens are unchanged. Additional tokens cover reference
 spacing, font weights, and focus styles that were missing from the token list.
 The only breakpoint remains `max-width: 900px`.
 
-The name, location, email, and LinkedIn address are TODOs, not confirmed content.
-The GitHub link uses the repository owner's verified handle.
-Contact links to the footer until an email address is supplied.
+The footer shows the owner's confirmed location, email, GitHub and LinkedIn.
+Contact links to the footer.
 Projects and Notes point to the planned routes; those pages belong to later phases.
 
 ## Phase 2 components

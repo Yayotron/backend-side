@@ -16,8 +16,8 @@ const pages = [
     section: 'What is still untested',
   },
   {
-    path: '/projects/multi-region-ml-platform/',
-    heading: 'Multi-region ML platform',
+    path: '/projects/rapid-cluster/',
+    heading: 'Autonomous driving: RAPID cluster',
     section: 'Results',
   },
   { path: '/not-a-portfolio-route/', heading: '404', section: undefined },
@@ -53,8 +53,8 @@ test('projects link to each detail layout and the gateway shows its sample diagr
     sitePath('projects/slo-as-code/'),
   );
   await expect(
-    page.getByRole('link', { name: 'Multi-region ML platform' }),
-  ).toHaveAttribute('href', sitePath('projects/multi-region-ml-platform/'));
+    page.getByRole('link', { name: 'Autonomous driving: RAPID cluster' }),
+  ).toHaveAttribute('href', sitePath('projects/rapid-cluster/'));
   await page.getByRole('link', { name: 'Model gateway' }).click();
   await expect(
     page.getByRole('img', { name: 'Illustrative Model gateway architecture' }),

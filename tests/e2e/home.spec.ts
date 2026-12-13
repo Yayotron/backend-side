@@ -24,7 +24,7 @@ test('the home page loads without accessibility violations', async ({
   await expect(page.getByRole('main')).toHaveCount(1);
   await expect(page.getByRole('contentinfo')).toHaveCount(1);
   await expect(page.getByRole('contentinfo')).toContainText(
-    'country. TODO: email address \u00b7 GitHub \u00b7 TODO: LinkedIn URL',
+    'Gdańsk, Poland \u00b7 marsvicam@proton.me \u00b7 GitHub \u00b7 LinkedIn',
   );
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   await expect(

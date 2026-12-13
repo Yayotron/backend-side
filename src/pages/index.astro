@@ -23,9 +23,12 @@ const person = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Víctor Mars Mindiola',
-  jobTitle: 'Backend and cloud architect',
+  jobTitle: 'Senior Software Engineer',
   url: new URL(sitePath(), site).href,
-  sameAs: ['https://github.com/Yayotron'],
+  sameAs: [
+    'https://github.com/Yayotron',
+    'https://www.linkedin.com/in/yayotron/',
+  ],
 });
 ---
 
@@ -40,9 +43,9 @@ const person = JSON.stringify({
   <Hero
     slot="intro"
     nameLines={['Víctor', 'Mars']}
-    description="A portfolio of backend and cloud architecture, from delivered projects to early ideas."
-    role="Backend and cloud architect"
-    caption="TODO: Confirm current role and location"
+    description="I build systems, keep them running and help teams do both. Here's the work, what it had to survive and where I can help with yours."
+    role="Senior Software Engineer"
+    caption="Gdańsk, Poland · Open to consulting and collaboration"
   />
   <Poster
     slot="note"
