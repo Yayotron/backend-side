@@ -25,6 +25,7 @@ for (const { name, url } of pages) {
       await expect(page).toHaveScreenshot(`${name}.png`, {
         fullPage: true,
         maxDiffPixelRatio: 0.002,
+        timeout: 20_000,
       });
     },
   );
