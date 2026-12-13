@@ -7,6 +7,7 @@ import {
   getNotePath,
   getPublishedNotes,
 } from '../../lib/notes';
+import { sitePath } from '../../lib/site';
 
 const notes = getPublishedNotes(await getCollection('notes'));
 ---
@@ -38,7 +39,7 @@ const notes = getPublishedNotes(await getCollection('notes'));
     <p class="empty">No notes have been published yet.</p>
   )}
   <p>
-    <a href="/rss.xml">Subscribe via RSS</a>
+    <a href={sitePath('rss.xml')}>Subscribe via RSS</a>
   </p>
 </BaseLayout>
 

@@ -1,14 +1,16 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const draftPath = '/notes/latency-budget/';
+import { site, sitePath } from '../../src/lib/site';
+
+const draftPath = sitePath('notes/latency-budget/');
 const draftTitle = 'Designing for under 10 ms end to end';
 
 test('Notes is accessible and the production build does not expose drafts', async ({
   page,
   request,
 }) => {
-  const response = await page.goto('/notes/');
+  const response = await page.goto(sitePath('notes/'));
   expect(response?.status()).toBe(200);
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   await expect(
@@ -17,15 +19,16 @@ test('Notes is accessible and the production build does not expose drafts', asyn
   await expect(page.getByRole('link', { name: draftTitle })).toHaveCount(0);
   await expect(
     page.getByRole('link', { name: 'Subscribe via RSS' }),
-  ).toHaveAttribute('href', '/rss.xml');
+  ).toHaveAttribute('href', sitePath('rss.xml'));
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
   const missing = await request.get(draftPath);
   expect(missing.status()).toBe(404);
-  const feed = await request.get('/rss.xml');
+  const feed = await request.get(sitePath('rss.xml'));
   expect(feed.ok()).toBe(true);
   const xml = await feed.text();
   expect(xml).toContain('<rss');
+  expect(xml).toContain(`<link>${new URL(sitePath(), site).href}</link>`);
   expect(xml).not.toContain(draftPath);
   expect(xml).not.toContain(draftTitle);
 });
@@ -34,7 +37,7 @@ test('the local-only draft preview renders the note, figures, and highlighted co
   page,
 }) => {
   const origin = 'http://127.0.0.1:4326';
-  await page.goto(`${origin}/notes/`);
+  await page.goto(`${origin}${sitePath('notes/')}`);
   await expect(page.getByRole('link', { name: draftTitle })).toHaveCount(0);
 
   const response = await page.goto(`${origin}${draftPath}`);

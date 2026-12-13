@@ -2,7 +2,11 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
+import { base, site } from './src/lib/site';
+
 export default defineConfig({
+  site,
+  base,
   markdown: {
     shikiConfig: {
       theme: {
@@ -28,7 +32,8 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !/(?:^|\/)dev(?:\/|$)/.test(new URL(page).pathname),
+      filter: (page) =>
+        !/(?:^|\/)(?:dev|404(?:\.html)?)(?:\/|$)/.test(new URL(page).pathname),
     }),
   ],
 });

@@ -1,6 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+import { sitePath } from '../../src/lib/site';
+
 const pages = [
   { path: '/projects/', heading: 'Projects', section: 'Ideas' },
   {
@@ -25,7 +27,7 @@ for (const { path, heading, section } of pages) {
   test(`${path} renders its content without accessibility violations`, async ({
     page,
   }) => {
-    const response = await page.goto(path);
+    const response = await page.goto(sitePath(path));
     expect(response?.status()).toBe(heading === '404' ? 404 : 200);
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     await expect(
@@ -45,14 +47,14 @@ for (const { path, heading, section } of pages) {
 test('projects link to each detail layout and the gateway shows its sample diagram', async ({
   page,
 }) => {
-  await page.goto('/projects/');
+  await page.goto(sitePath('projects/'));
   await expect(page.getByRole('link', { name: 'SLO as code' })).toHaveAttribute(
     'href',
-    '/projects/slo-as-code/',
+    sitePath('projects/slo-as-code/'),
   );
   await expect(
     page.getByRole('link', { name: 'Multi-region ML platform' }),
-  ).toHaveAttribute('href', '/projects/multi-region-ml-platform/');
+  ).toHaveAttribute('href', sitePath('projects/multi-region-ml-platform/'));
   await page.getByRole('link', { name: 'Model gateway' }).click();
   await expect(
     page.getByRole('img', { name: 'Illustrative Model gateway architecture' }),

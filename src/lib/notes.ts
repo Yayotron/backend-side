@@ -1,5 +1,7 @@
 import type { CollectionEntry } from 'astro:content';
 
+import { sitePath } from './site';
+
 type NoteMetadata = Pick<CollectionEntry<'notes'>['data'], 'date' | 'draft'>;
 
 export function sortNotesNewestFirst<T extends { data: NoteMetadata }>(
@@ -37,7 +39,7 @@ export function formatNoteDate(date: Date): string {
 }
 
 export function getNotePath(id: string): string {
-  return `/notes/${id}/`;
+  return sitePath(`notes/${id}/`);
 }
 
 const wordsPerMinute = 200;

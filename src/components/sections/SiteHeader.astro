@@ -1,4 +1,6 @@
 ---
+import { sitePath } from '../../lib/site';
+
 interface Props {
   name: string;
 }
@@ -8,12 +10,12 @@ const { name } = Astro.props;
 
 <header class="container">
   <div class="header-row">
-    <a class="home-link" href="/" aria-label={`${name} home`}>
+    <a class="home-link" href={sitePath()} aria-label={`${name} home`}>
       {name}
     </a>
     <nav aria-label="Main navigation">
-      <a href="/projects/">Projects</a>
-      <a href="/notes/">Notes</a>
+      <a href={sitePath('projects/')}>Projects</a>
+      <a href={sitePath('notes/')}>Notes</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>

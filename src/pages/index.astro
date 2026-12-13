@@ -11,6 +11,7 @@ import {
   getReadingTime,
 } from '../lib/notes';
 import { groupProjectsByStatus } from '../lib/projects';
+import { site, sitePath } from '../lib/site';
 
 const projects = groupProjectsByStatus(await getCollection('projects'));
 const [latestNote] = getPublishedNotes(await getCollection('notes'));
@@ -18,6 +19,14 @@ const readingTime = getReadingTime(latestNote?.body ?? '');
 const latestDescription = latestNote
   ? `${latestNote.data.summary} ${formatNoteDate(latestNote.data.date)}${readingTime ? ` · ${readingTime} min read` : ''}`
   : 'The latest note will appear here once it is published.';
+const person = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Víctor Mars Mindiola',
+  jobTitle: 'Backend and cloud architect',
+  url: new URL(sitePath(), site).href,
+  sameAs: ['https://github.com/Yayotron'],
+});
 ---
 
 <ProjectListing
@@ -26,6 +35,7 @@ const latestDescription = latestNote
   progressCaption="Posters for what I am building now"
   inProgress={projects['in-progress']}
   delivered={projects.delivered}
+  structuredData={person}
 >
   <Hero
     slot="intro"

@@ -41,12 +41,48 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Run browser and accessibility tests
-        run: pnpm e2e
+        run: pnpm e2e --grep-invert @visual
 
       - name: Upload browser test results
         if: failure()
         uses: actions/upload-artifact@v7.0.2
         with:
           name: playwright-results
+          path: test-results/
+          retention-days: 7
+
+  visual:
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6.1.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the site
+        run: pnpm build
+
+      - name: Install Chromium
+        run: pnpm exec playwright install chromium
+
+      - name: Run visual regression tests
+        run: pnpm e2e --grep @visual
+
+      - name: Upload visual test results
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: playwright-visual-results
           path: test-results/
           retention-days: 7

@@ -1,6 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+import { sitePath } from '../../src/lib/site';
+
 test('the home page loads without accessibility violations', async ({
   page,
 }) => {
@@ -11,7 +13,7 @@ test('the home page loads without accessibility violations', async ({
     }
   });
 
-  const response = await page.goto('/');
+  const response = await page.goto(sitePath());
 
   expect(response?.status()).toBe(200);
   await expect(page).toHaveTitle('Víctor Mars | Portfolio');
@@ -38,7 +40,9 @@ test('the home page loads without accessibility violations', async ({
   await expect(
     page.getByText('Designing for under 10 ms end to end'),
   ).toHaveCount(0);
-  await expect(page.locator('script')).toHaveCount(0);
+  await expect(
+    page.locator('script:not([type="application/ld+json"])'),
+  ).toHaveCount(0);
 
   const fontsLoaded = await page.evaluate(async () => {
     await document.fonts.ready;
@@ -46,6 +50,7 @@ test('the home page loads without accessibility violations', async ({
     return (
       document.fonts.check('400 18px "Archivo Black"') &&
       document.fonts.check('400 18px "DM Sans"') &&
+      document.fonts.check('500 18px "DM Sans"') &&
       document.fonts.check('700 18px "DM Sans"')
     );
   });
@@ -69,7 +74,7 @@ test('the home page loads without accessibility violations', async ({
 });
 
 test('keyboard users can skip the navigation', async ({ page }) => {
-  await page.goto('/');
+  await page.goto(sitePath());
   await page.keyboard.press('Tab');
 
   const skipLink = page.getByRole('link', { name: 'Skip to content' });
@@ -89,7 +94,7 @@ test.describe('without browser JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
   test('the home content remains visible', async ({ page }) => {
-    await page.goto('/');
+    await page.goto(sitePath());
 
     await expect(
       page.getByRole('main').getByRole('heading', {
