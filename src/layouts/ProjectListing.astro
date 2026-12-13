@@ -6,6 +6,7 @@ import ClientRow from '../components/sections/ClientRow.astro';
 import Poster from '../components/ui/Poster.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 import { getProjectDiagram } from '../lib/projects';
+import { sitePath } from '../lib/site';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
@@ -14,13 +15,20 @@ interface Props {
   progressCaption: string;
   inProgress: readonly CollectionEntry<'projects'>[];
   delivered: readonly CollectionEntry<'projects'>[];
+  structuredData?: string;
 }
 
-const { title, description, progressCaption, inProgress, delivered } =
-  Astro.props;
+const {
+  title,
+  description,
+  progressCaption,
+  inProgress,
+  delivered,
+  structuredData = '',
+} = Astro.props;
 ---
 
-<BaseLayout {title} {description} name="Víctor Mars">
+<BaseLayout {title} {description} {structuredData} name="Víctor Mars">
   <slot name="intro" />
 
   <section class="progress" aria-label="In progress">
@@ -35,7 +43,7 @@ const { title, description, progressCaption, inProgress, delivered } =
             {id}
             title={data.title}
             description={data.summary}
-            href={`/projects/${id}/`}
+            href={sitePath(`projects/${id}/`)}
             variant={data.posterColor}
             sticker={data.phase}
           >
@@ -76,7 +84,7 @@ const { title, description, progressCaption, inProgress, delivered } =
               tags={data.tags}
               metrics={data.metrics}
               links={data.links}
-              detailHref={`/projects/${id}/`}
+              detailHref={sitePath(`projects/${id}/`)}
             />
           ),
       )}

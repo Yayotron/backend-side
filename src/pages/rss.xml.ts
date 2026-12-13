@@ -3,6 +3,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
 import { getNotePath, getPublishedNotes } from '../lib/notes';
+import { sitePath } from '../lib/site';
 
 export const GET: APIRoute = async ({ site, url }) => {
   const notes = getPublishedNotes(await getCollection('notes'));
@@ -10,7 +11,7 @@ export const GET: APIRoute = async ({ site, url }) => {
   return rss({
     title: 'Notes | Víctor Mars',
     description: 'Notes on backend engineering and cloud architecture.',
-    site: site ?? url.origin,
+    site: new URL(sitePath(), site ?? url.origin),
     items: notes.map(({ id, data }) => ({
       title: data.title,
       description: data.summary,

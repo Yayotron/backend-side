@@ -5,10 +5,12 @@ import '@fontsource/dm-sans/500.css';
 import '@fontsource/dm-sans/700.css';
 import archivoBlack from '@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2?url';
 import dmSansRegular from '@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2?url';
+import dmSansMedium from '@fontsource/dm-sans/files/dm-sans-latin-500-normal.woff2?url';
 import dmSansBold from '@fontsource/dm-sans/files/dm-sans-latin-700-normal.woff2?url';
 
 import SiteFooter from '../components/sections/SiteFooter.astro';
 import SiteHeader from '../components/sections/SiteHeader.astro';
+import { sitePath } from '../lib/site';
 import '../styles/tokens.css';
 import '../styles/base.css';
 
@@ -17,6 +19,9 @@ interface Props {
   description: string;
   name?: string;
   fullWidth?: boolean;
+  noindex?: boolean;
+  pageType?: 'website' | 'article';
+  structuredData?: string;
 }
 
 const {
@@ -24,8 +29,13 @@ const {
   description,
   name = 'TODO: Name',
   fullWidth = false,
+  noindex = false,
+  pageType = 'website',
+  structuredData = '',
 } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const socialImage = new URL(sitePath('social.png'), canonicalUrl);
+const imageAlt = 'Víctor Mars — Backend and cloud architect';
 ---
 
 <!doctype html>
@@ -35,13 +45,28 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="noindex" />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href={sitePath('favicon.png')} />
+    <meta property="og:type" content={pageType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    {structuredData && (
+      <script type="application/ld+json" set:html={structuredData} />
+    )}
     <link
       rel="alternate"
       type="application/rss+xml"
       title="Notes RSS"
-      href="/rss.xml"
+      href={sitePath('rss.xml')}
     />
     <link
       rel="preload"
@@ -53,6 +78,13 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
     <link
       rel="preload"
       href={dmSansRegular}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href={dmSansMedium}
       as="font"
       type="font/woff2"
       crossorigin="anonymous"

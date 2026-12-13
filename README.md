@@ -1,6 +1,6 @@
 # Portfolio
 
-A static Astro site with reusable design components at `/dev/components` and
+A static Astro site with reusable design components at `/backend-side/dev/components/` and
 typed project and note collections. The home and project pages use sample
 content with visible TODOs. Notes and RSS list only published entries.
 
@@ -28,15 +28,18 @@ The application, tests, and other executable configuration files use TypeScript.
 
 Run all commands from this directory, not from `copilot-kit/`.
 
-| Command        | Purpose                                                               |
-| -------------- | --------------------------------------------------------------------- |
-| `pnpm dev`     | Start the local development server.                                   |
-| `pnpm check`   | Check Astro and TypeScript types, lint, and formatting.               |
-| `pnpm format`  | Format project files. Fixed design references are excluded.           |
-| `pnpm test`    | Run Vitest tests once.                                                |
-| `pnpm build`   | Create the static site in `dist/`.                                    |
-| `pnpm preview` | Serve the production build locally.                                   |
-| `pnpm e2e`     | Run Chromium smoke and axe accessibility tests at 1440 px and 390 px. |
+| Command        | Purpose                                                              |
+| -------------- | -------------------------------------------------------------------- |
+| `pnpm dev`     | Start the local development server.                                  |
+| `pnpm check`   | Check Astro and TypeScript types, lint, and formatting.              |
+| `pnpm format`  | Format project files. Fixed design references are excluded.          |
+| `pnpm test`    | Run Vitest tests once.                                               |
+| `pnpm build`   | Create the static site in `dist/`.                                   |
+| `pnpm preview` | Serve the production build locally.                                  |
+| `pnpm e2e`     | Run Chromium smoke, accessibility, responsive, and screenshot tests. |
+
+After `pnpm dev`, open <http://127.0.0.1:4321/backend-side/>. Local URLs
+include `/backend-side/` to match the GitHub Pages project path.
 
 Build before running browser tests:
 
@@ -47,7 +50,9 @@ pnpm build
 pnpm e2e
 ```
 
-Playwright starts and stops its own production preview on `127.0.0.1:4325` and
+The full `pnpm e2e` command uses macOS screenshot baselines. On other
+platforms, use `pnpm e2e --grep-invert @visual` for the functional,
+responsive, and accessibility tests. Playwright starts and stops its own production preview on `127.0.0.1:4325` and
 development server on `127.0.0.1:4326` for the draft preview test. It does not
 reuse existing servers. Axe scans run with browser JavaScript enabled.
 A separate test checks that the home page works with JavaScript disabled.
@@ -69,7 +74,8 @@ Pages put their content directly in its slot; do not add another `main`.
 The optional `name` prop defaults to a visible TODO.
 
 Archivo Black and DM Sans are served from local Fontsource packages with
-`font-display: swap`. The layout preloads the three font faces used by the shell.
+`font-display: swap`. The layout preloads the font faces used near the top of
+the pages, including DM Sans 500, to prevent text from shifting when fonts load.
 This lets the browser load them early without contacting a font service.
 
 The original design tokens are unchanged. Additional tokens cover reference
@@ -83,7 +89,7 @@ Projects and Notes point to the planned routes; those pages belong to later phas
 
 ## Phase 2 components
 
-Open `http://localhost:4321/dev/components` after starting the development server.
+Open <http://127.0.0.1:4321/backend-side/dev/components/> after starting the development server.
 The page shows the hero, section headings, all poster colors, both sticker styles,
 chips, delivered rows, idea stages, panels, all milestone states, targets,
 architecture diagrams, a budget bar, and a pull quote. The shared header and footer
@@ -125,25 +131,38 @@ Latest note poster until the first note is published.
 
 ## Phase 5 Notes
 
-The public index is `/notes/` and the feed is `/rss.xml`. To preview the sample
-draft locally, run `pnpm dev` and open `/notes/latency-budget/` directly. Its
+The public index is `/backend-side/notes/` and the feed is `/backend-side/rss.xml`.
+To preview the sample draft, run `pnpm dev` and open
+<http://127.0.0.1:4321/backend-side/notes/latency-budget/> directly. Its
 date is a design reference, not a publication date. Give new notes an approved
 date and leave `draft: true` in their frontmatter until they are ready to publish.
 
 Use fenced code blocks for Astro's built-in highlighting. MDX notes can import
 `BudgetBar` and `PullQuote` from `src/components/ui/`; the sample shows both.
-RSS uses Astro's local origin until the production `site` URL is configured.
+
+## Phase 6 quality
+
+The configured public URL is <https://yayotron.github.io/backend-side/>.
+Canonical links, social previews, the RSS feed, and the sitemap use this URL.
+The draft is not built for production. The component preview and 404 are
+marked `noindex` and omitted from the sitemap. The generated
+`/backend-side/robots.txt` points to the sitemap, but crawlers consult
+`/robots.txt` at the owner origin. This project does not control that file.
+
+After an intentional design change, use macOS 15 (Intel), which matches the
+visual CI runner, to refresh the four page baselines at 1440 px and 390 px:
+
+```sh
+pnpm build
+pnpm e2e --grep @visual --update-snapshots
+```
+
+Review the changed PNGs in `tests/e2e/__screenshots__/` against the fixed
+references before committing them. Text rendering differs across operating
+systems. Browser emulation does not replace a review on a real phone.
 
 ## CI and deployment
 
-`.github/workflows/ci.yml` runs install, checks, unit tests, build, and browser tests
-on pull requests and pushes to `main`. No deployment workflow is included yet.
-
-MDX and sitemap integrations are registered, and the RSS feed uses `@astrojs/rss`.
-The sitemap integration reports a warning until a real `site` URL is set in
-`astro.config.ts`. The placeholder is marked `noindex`, and its canonical URL
-uses the local request origin until `site` is configured.
-
-The public repository is [Yayotron/backend-side](https://github.com/Yayotron/backend-side).
-In Phase 7, set the real `site` URL and repository `base` path and add GitHub Pages deployment.
-Do not treat the local canonical URL as a production URL.
+On pull requests and pushes to `main`, `.github/workflows/ci.yml` runs checks,
+unit tests, the build, and functional browser tests on Linux. A separate macOS
+job runs visual regression tests. No deployment workflow is included yet.

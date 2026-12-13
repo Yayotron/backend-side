@@ -5,6 +5,7 @@ import IdeaCard from '../../components/ui/IdeaCard.astro';
 import SectionHeading from '../../components/ui/SectionHeading.astro';
 import ProjectListing from '../../layouts/ProjectListing.astro';
 import { groupProjectsByStatus } from '../../lib/projects';
+import { sitePath } from '../../lib/site';
 
 const projects = groupProjectsByStatus(await getCollection('projects'));
 ---
@@ -30,7 +31,7 @@ const projects = groupProjectsByStatus(await getCollection('projects'));
               pitch={data.summary}
               market={data.market}
               stage={data.stage}
-              href={`/projects/${id}/`}
+              href={sitePath(`projects/${id}/`)}
             />
           ),
       )}

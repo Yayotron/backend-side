@@ -1,10 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+import { sitePath } from '../../src/lib/site';
+
 test('the component preview renders all variants without accessibility violations', async ({
   page,
 }) => {
-  const response = await page.goto('/dev/components');
+  const response = await page.goto(sitePath('dev/components/'));
 
   expect(response?.status()).toBe(200);
   await expect(page).toHaveTitle('Components | Portfolio');
@@ -92,7 +94,7 @@ test('the component preview renders all variants without accessibility violation
 test('poster links have visible focus and a working destination', async ({
   page,
 }) => {
-  await page.goto('/dev/components');
+  await page.goto(sitePath('dev/components/'));
   await page.keyboard.press('Tab');
 
   const primary = page.getByRole('link', {
@@ -112,7 +114,7 @@ test('poster links have visible focus and a working destination', async ({
   const accent = page.getByRole('link', { name: 'TODO: Project', exact: true });
   await accent.focus();
   await expect(accent).toHaveCSS('outline-color', 'rgb(23, 86, 55)');
-  await page.goto('/dev/components');
+  await page.goto(sitePath('dev/components/'));
   await page
     .locator('.poster')
     .first()
@@ -127,7 +129,7 @@ test('posters keep their content inside the frame at narrow and breakpoint width
 }) => {
   for (const width of [360, 900, 901]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/dev/components');
+    await page.goto(sitePath('dev/components/'));
     await page.evaluate(() => document.fonts.ready);
 
     const clippedPosters = await page
@@ -154,7 +156,7 @@ test.describe('without browser JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
   test('the components and diagrams remain available', async ({ page }) => {
-    await page.goto('/dev/components');
+    await page.goto(sitePath('dev/components/'));
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(
       page.getByRole('img', { name: /Illustrative.*gateway/ }),
