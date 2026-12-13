@@ -165,4 +165,31 @@ systems. Browser emulation does not replace a review on a real phone.
 
 On pull requests and pushes to `main`, `.github/workflows/ci.yml` runs checks,
 unit tests, the build, and functional browser tests on Linux. A separate macOS
-job runs visual regression tests. No deployment workflow is included yet.
+job runs visual regression tests.
+
+The deployment workflow builds and publishes the site on pushes to `main`.
+Before the first deployment, select **GitHub Actions** under **Settings →
+Pages → Build and deployment → Source**. The intended URL is
+<https://yayotron.github.io/backend-side/>.
+The current site contains unverified sample content and visible TODOs; review
+the publication checklist in `docs/build-plan.md` before publishing it.
+List the content placeholders with:
+
+```sh
+rg -n 'TODO:' src/content
+```
+
+### Custom domain
+
+1. Verify the domain with GitHub, then add it under **Settings → Pages**.
+2. Configure DNS at your domain provider using GitHub's
+   [custom domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+   Add the domain to GitHub before changing DNS.
+3. Update `site` in `src/lib/site.ts` to the custom origin and remove the
+   `/backend-side` base for a domain served at its root. Update the path tests
+   and documentation as needed.
+4. Deploy again, check the domain and HTTPS in Pages settings, and enable
+   HTTPS enforcement when available.
+
+The workflow uses a GitHub Actions artifact, so a `public/CNAME` file is not
+required to configure the custom domain.
