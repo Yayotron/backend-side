@@ -47,3 +47,12 @@ export function groupProjectsByStatus<T extends { data: { status: Status } }>(
 
   return grouped;
 }
+
+export function sortByOrder<T extends { data: object }>(
+  projects: readonly T[],
+): T[] {
+  const orderOf = ({ data }: T): number =>
+    'order' in data && typeof data.order === 'number' ? data.order : 0;
+
+  return [...projects].sort((a, b) => orderOf(a) - orderOf(b));
+}
