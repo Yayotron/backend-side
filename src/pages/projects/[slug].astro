@@ -102,9 +102,7 @@ const relatedNotes =
           }
           variant="project"
         />
-        <h1 aria-label={data.title}>
-          {data.title === 'Model gateway' ? 'Model gate\u00adway' : data.title}
-        </h1>
+        <h1>{data.title}</h1>
         <p>{data.summary}</p>
       </div>
       <div class="detail">
@@ -127,38 +125,38 @@ const relatedNotes =
             )}
             <h2>Targets</h2>
             <TargetList items={data.targets} />
-            <h2>Milestones</h2>
-            {data.milestones.length ? (
-              <MilestoneList items={data.milestones} />
-            ) : (
-              <p>TODO: Confirm milestones.</p>
+            {data.milestones.length > 0 && (
+              <>
+                <h2>Milestones</h2>
+                <MilestoneList items={data.milestones} />
+              </>
             )}
-            <h2>Built with</h2>
-            {data.tags.length ? (
-              <ul class="tags">
-                {data.tags.map((tag) => (
-                  <li>
-                    <Chip label={tag} />
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p>TODO: Confirm the technology stack.</p>
+            {data.tags.length > 0 && (
+              <>
+                <h2>Built with</h2>
+                <ul class="tags">
+                  {data.tags.map((tag) => (
+                    <li>
+                      <Chip label={tag} />
+                    </li>
+                  ))}
+                </ul>
+              </>
             )}
-            <h2>Notes</h2>
-            {relatedNotes.length ? (
-              <ul class="related">
-                {relatedNotes.map(({ id, data }) => (
-                  <li>
-                    <a href={getNotePath(id)}>{data.title}</a>
-                    <time datetime={data.date.toISOString()}>
-                      {formatNoteDate(data.date)}
-                    </time>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p>Related notes will appear here once published.</p>
+            {relatedNotes.length > 0 && (
+              <>
+                <h2>Notes</h2>
+                <ul class="related">
+                  {relatedNotes.map(({ id, data }) => (
+                    <li>
+                      <a href={getNotePath(id)}>{data.title}</a>
+                      <time datetime={data.date.toISOString()}>
+                        {formatNoteDate(data.date)}
+                      </time>
+                    </li>
+                  ))}
+                </ul>
+              </>
             )}
           </>
         )}

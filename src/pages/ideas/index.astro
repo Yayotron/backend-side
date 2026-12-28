@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+
+import IdeaCard from '../../components/ui/IdeaCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sitePath } from '../../lib/site';
+
+const ideas = await getCollection(
+  'projects',
+  ({ data }) => data.status === 'idea',
+);
+---
+
+<BaseLayout
+  title="Ideas | Víctor Mars"
+  description="Early ideas for backend engineering and cloud architecture projects."
+  name="Víctor Mars"
+>
+  <header class="page-heading">
+    <h1>Ideas</h1>
+    <p>Not built yet</p>
+  </header>
+  <div class="cards">
+    {ideas.map(
+      ({ id, data }) =>
+        data.status === 'idea' && (
+          <IdeaCard
+            title={data.title}
+            pitch={data.summary}
+            market={data.market}
+            stage={data.stage}
+            href={sitePath(`projects/${id}/`)}
+            heading="h2"
+          />
+        ),
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .page-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-22);
+    margin-block: var(--space-20) var(--space-26);
+  }
+
+  .page-heading p {
+    margin: 0;
+    color: var(--color-mute);
+    font-weight: var(--weight-bold);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+    padding-inline-end: var(--space-8);
+  }
+
+  @media (max-width: 900px) {
+    .page-heading {
+      gap: var(--space-8) var(--space-18);
+    }
+
+    h1 {
+      font-size: var(--text-section-mobile);
+    }
+
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -22,21 +22,34 @@ test('the home page loads without accessibility violations', async ({
     page.getByRole('navigation', { name: 'Main navigation' }),
   ).toHaveCount(1);
   await expect(page.getByRole('main')).toHaveCount(1);
-  await expect(page.getByRole('contentinfo')).toHaveCount(1);
-  await expect(page.getByRole('contentinfo')).toContainText(
-    'Gdańsk, Poland \u00b7 marsvicam@proton.me \u00b7 GitHub \u00b7 LinkedIn',
+  const footer = page.getByRole('contentinfo');
+  await expect(footer).toHaveCount(1);
+  await expect(footer).toContainText('Víctor Mars');
+  await expect(footer).toContainText('Gdańsk, Poland');
+  await expect(footer.getByRole('listitem')).toHaveCount(3);
+  await expect(
+    footer.getByRole('link', { name: 'marsvicam@proton.me' }),
+  ).toHaveAttribute('href', 'mailto:marsvicam@proton.me');
+  await expect(footer.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/Yayotron',
   );
+  await expect(footer.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+    'href',
+    'https://www.linkedin.com/in/yayotron/',
+  );
+  await expect(
+    page.getByRole('link', { name: 'Notes', exact: true }),
+  ).toHaveCount(0);
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   await expect(
     page
       .getByRole('main')
       .getByRole('heading', { name: 'Víctor Mars', exact: true }),
   ).toBeVisible();
-  const latestNote = page.locator('#latest-note');
   await expect(
-    latestNote.getByRole('heading', { name: 'TODO: Latest note' }),
-  ).toBeVisible();
-  await expect(latestNote.getByRole('link')).toHaveCount(0);
+    page.getByRole('heading', { name: 'TODO: Latest note' }),
+  ).toHaveCount(0);
   await expect(
     page.getByText('Designing for under 10 ms end to end'),
   ).toHaveCount(0);
@@ -86,7 +99,7 @@ test('keyboard users can skip the navigation', async ({ page }) => {
   await expect(page.getByRole('main')).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(
-    page.getByRole('main').getByRole('link', { name: 'Model gateway' }),
+    page.getByRole('main').getByRole('link', { name: 'typeout.io' }),
   ).toBeFocused();
 });
 
@@ -102,8 +115,9 @@ test.describe('without browser JavaScript', () => {
         exact: true,
       }),
     ).toBeVisible();
+    await expect(page.getByRole('link', { name: 'typeout.io' })).toBeVisible();
     await expect(
-      page.getByRole('link', { name: 'Model gateway' }),
+      page.getByRole('link', { name: 'S3 cost reduction' }),
     ).toBeVisible();
   });
 });

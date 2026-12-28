@@ -4,21 +4,47 @@ import { expect, test } from '@playwright/test';
 import { sitePath } from '../../src/lib/site';
 
 const pages = [
-  { path: '/projects/', heading: 'Projects', section: 'Ideas' },
+  { path: '/projects/', heading: 'Projects', section: 'Client work' },
+  { path: '/ideas/', heading: 'Ideas', section: 'Price-aware autoscaler' },
   {
-    path: '/projects/model-gateway/',
-    heading: 'Model gateway',
+    path: '/projects/typeout/',
+    heading: 'typeout.io',
     section: 'Targets',
   },
   {
-    path: '/projects/slo-as-code/',
-    heading: 'SLO as code',
+    path: '/projects/s3-cost-reduction/',
+    heading: 'S3 cost reduction',
+    section: 'Targets',
+  },
+  {
+    path: '/projects/opa-policies/',
+    heading: 'OPA policies for Spring Boot',
+    section: 'Targets',
+  },
+  {
+    path: '/projects/price-aware-autoscaler/',
+    heading: 'Price-aware autoscaler',
     section: 'What is still untested',
   },
   {
-    path: '/projects/rapid-cluster/',
-    heading: 'Autonomous driving: RAPID cluster',
-    section: 'Results',
+    path: '/projects/kubernetes-bottleneck-detection/',
+    heading: 'Kubernetes bottleneck detection',
+    section: 'What is still untested',
+  },
+  {
+    path: '/projects/performance-metric-catalogue/',
+    heading: 'Performance metric catalogue',
+    section: 'What is still untested',
+  },
+  {
+    path: '/projects/architecture-from-traces/',
+    heading: 'Architecture from traces',
+    section: 'What is still untested',
+  },
+  {
+    path: '/projects/autonomous-driving-processing-platform/',
+    heading: 'Autonomous driving, processing platform',
+    section: undefined,
   },
   { path: '/not-a-portfolio-route/', heading: '404', section: undefined },
 ];
@@ -44,19 +70,36 @@ for (const { path, heading, section } of pages) {
   });
 }
 
-test('projects link to each detail layout and the gateway shows its sample diagram', async ({
+test('projects link to each detail layout and the BMW row lists results only in the description', async ({
   page,
 }) => {
   await page.goto(sitePath('projects/'));
-  await expect(page.getByRole('link', { name: 'SLO as code' })).toHaveAttribute(
+  await expect(
+    page.getByRole('link', { name: 'Price-aware autoscaler' }),
+  ).toHaveCount(0);
+  const processingPlatform = page.getByRole('link', {
+    name: 'Autonomous driving, processing platform',
+  });
+  const bmw = page.getByRole('article').filter({ has: processingPlatform });
+  await expect(processingPlatform).toHaveAttribute(
     'href',
-    sitePath('projects/slo-as-code/'),
+    sitePath('projects/autonomous-driving-processing-platform/'),
+  );
+  await expect(bmw.getByRole('list', { name: 'Results' })).toHaveCount(0);
+  await expect(bmw).toContainText('throughput went up 4×');
+  await expect(page.getByRole('link', { name: 'typeout.io' })).toHaveAttribute(
+    'href',
+    sitePath('projects/typeout/'),
   );
   await expect(
-    page.getByRole('link', { name: 'Autonomous driving: RAPID cluster' }),
-  ).toHaveAttribute('href', sitePath('projects/rapid-cluster/'));
-  await page.getByRole('link', { name: 'Model gateway' }).click();
+    page.getByRole('link', { name: 'S3 cost reduction' }),
+  ).toHaveAttribute('href', sitePath('projects/s3-cost-reduction/'));
+  await page
+    .getByRole('navigation')
+    .getByRole('link', { name: 'Ideas' })
+    .click();
+  await expect(page).toHaveURL(sitePath('ideas/'));
   await expect(
-    page.getByRole('img', { name: 'Illustrative Model gateway architecture' }),
-  ).toBeVisible();
+    page.getByRole('link', { name: 'Price-aware autoscaler' }),
+  ).toHaveAttribute('href', sitePath('projects/price-aware-autoscaler/'));
 });

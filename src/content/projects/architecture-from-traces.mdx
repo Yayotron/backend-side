@@ -1,0 +1,17 @@
+---
+title: Architecture from traces
+summary: Map how services talk to each other using distributed traces and AWS network and IAM metadata.
+tags: []
+links: []
+status: idea
+stage: researching
+market: See which connections were observed and which are only allowed by configuration.
+---
+
+## Problem
+
+A trace shows the path a request took, but it doesn't show every path the system allows. The idea is to put application-layer calls, AWS network connections and IAM permissions in one view. Teams could follow a request across services and see the network and permission context for each step.
+
+## What is still untested
+
+How much of the architecture can the map explain when traces are sampled or AWS metadata is incomplete?

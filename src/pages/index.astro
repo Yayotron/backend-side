@@ -2,23 +2,11 @@
 import { getCollection } from 'astro:content';
 
 import Hero from '../components/sections/Hero.astro';
-import Poster from '../components/ui/Poster.astro';
 import ProjectListing from '../layouts/ProjectListing.astro';
-import {
-  formatNoteDate,
-  getNotePath,
-  getPublishedNotes,
-  getReadingTime,
-} from '../lib/notes';
 import { groupProjectsByStatus } from '../lib/projects';
 import { site, sitePath } from '../lib/site';
 
 const projects = groupProjectsByStatus(await getCollection('projects'));
-const [latestNote] = getPublishedNotes(await getCollection('notes'));
-const readingTime = getReadingTime(latestNote?.body ?? '');
-const latestDescription = latestNote
-  ? `${latestNote.data.summary} ${formatNoteDate(latestNote.data.date)}${readingTime ? ` · ${readingTime} min read` : ''}`
-  : 'The latest note will appear here once it is published.';
 const person = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -35,26 +23,15 @@ const person = JSON.stringify({
 <ProjectListing
   title="Víctor Mars | Portfolio"
   description="Backend and cloud architecture projects by Víctor Mars."
-  progressCaption="Posters for what I am building now"
   inProgress={projects['in-progress']}
   delivered={projects.delivered}
   structuredData={person}
 >
   <Hero
     slot="intro"
-    nameLines={['Víctor', 'Mars']}
-    description="I build systems, keep them running and help teams do both. Here's the work, what it had to survive and where I can help with yours."
+    name="Víctor Mars"
+    description="I specialize in optimizing the throughput and performance of distributed systems while reducing its cost. Here's some of my previous work"
     role="Software Architect / DevOps"
-    caption="Senior Software Engineer · Gdańsk, Poland · Open to consulting and collaboration"
-  />
-  <Poster
-    slot="note"
-    id="latest-note"
-    title={latestNote?.data.title ?? 'TODO: Latest note'}
-    description={latestDescription}
-    href={latestNote ? getNotePath(latestNote.id) : ''}
-    variant="support"
-    kind="note"
-    sticker="Latest note"
+    caption="Open to consulting and collaboration"
   />
 </ProjectListing>

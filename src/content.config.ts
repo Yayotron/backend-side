@@ -48,6 +48,7 @@ const projects = defineCollection({
       status: z.literal('in-progress'),
       phase: text,
       posterColor: z.enum(['primary', 'accent', 'support']),
+      order: z.number().int().positive().optional(),
       targets: z.array(labeledValue),
       milestones: z.array(
         z.object({

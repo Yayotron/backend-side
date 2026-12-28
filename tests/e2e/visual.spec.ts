@@ -7,7 +7,7 @@ test.use({ javaScriptEnabled: false });
 const pages = [
   { name: 'home', url: sitePath() },
   { name: 'projects', url: sitePath('projects/') },
-  { name: 'project-poster', url: sitePath('projects/model-gateway/') },
+  { name: 'project-poster', url: sitePath('projects/typeout/') },
   {
     name: 'note',
     url: `http://127.0.0.1:4326${sitePath('notes/latency-budget/')}`,
