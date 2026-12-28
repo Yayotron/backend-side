@@ -39,13 +39,16 @@ const projects = defineCollection({
     project.extend({
       status: z.literal('delivered'),
       client: z.object({ name: text, logo: text.optional() }),
-      years: text,
+      years: text.optional(),
+      role: text.optional(),
+      order: z.number().int().positive(),
       metrics: z.array(labeledValue),
     }),
     project.extend({
       status: z.literal('in-progress'),
       phase: text,
       posterColor: z.enum(['primary', 'accent', 'support']),
+      order: z.number().int().positive().optional(),
       targets: z.array(labeledValue),
       milestones: z.array(
         z.object({

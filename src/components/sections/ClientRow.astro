@@ -3,7 +3,8 @@ import Chip from '../ui/Chip.astro';
 
 interface Props {
   client: string;
-  years: string;
+  role?: string | undefined;
+  years?: string | undefined;
   title: string;
   description: string;
   tags: readonly string[];
@@ -14,7 +15,8 @@ interface Props {
 
 const {
   client,
-  years,
+  role = '',
+  years = '',
   title,
   description,
   tags,
@@ -27,7 +29,8 @@ const {
 <article class="client-row">
   <div>
     <h3>{client}</h3>
-    <div class="years">{years}</div>
+    {role && <div class="meta">{role}</div>}
+    {years && <div class="meta">{years}</div>}
   </div>
   <div>
     <p>
@@ -85,7 +88,7 @@ const {
     font-size: var(--text-client);
   }
 
-  .years {
+  .meta {
     margin-top: var(--space-8);
     color: var(--color-mute);
     font-weight: var(--weight-bold);

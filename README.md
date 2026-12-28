@@ -1,8 +1,9 @@
 # Portfolio
 
 A static Astro site with reusable design components at `/backend-side/dev/components/` and
-typed project and note collections. The home and project pages use sample
-content with visible TODOs. Notes and RSS list only published entries.
+typed project and note collections. Client work and contact details are real;
+in-progress projects, ideas and notes are still sample content with visible TODOs.
+Notes and RSS list only published entries.
 
 ## Setup
 
@@ -82,9 +83,8 @@ The original design tokens are unchanged. Additional tokens cover reference
 spacing, font weights, and focus styles that were missing from the token list.
 The only breakpoint remains `max-width: 900px`.
 
-The name, location, email, and LinkedIn address are TODOs, not confirmed content.
-The GitHub link uses the repository owner's verified handle.
-Contact links to the footer until an email address is supplied.
+The footer shows the owner's confirmed location, email, GitHub and LinkedIn.
+Contact links to the footer.
 Projects and Notes point to the planned routes; those pages belong to later phases.
 
 ## Phase 2 components
@@ -165,4 +165,31 @@ systems. Browser emulation does not replace a review on a real phone.
 
 On pull requests and pushes to `main`, `.github/workflows/ci.yml` runs checks,
 unit tests, the build, and functional browser tests on Linux. A separate macOS
-job runs visual regression tests. No deployment workflow is included yet.
+job runs visual regression tests.
+
+The deployment workflow builds and publishes the site on pushes to `main`.
+Before the first deployment, select **GitHub Actions** under **Settings →
+Pages → Build and deployment → Source**. The intended URL is
+<https://yayotron.github.io/backend-side/>.
+The current site contains unverified sample content and visible TODOs; review
+the publication checklist in `docs/build-plan.md` before publishing it.
+List the content placeholders with:
+
+```sh
+rg -n 'TODO:' src/content
+```
+
+### Custom domain
+
+1. Verify the domain with GitHub, then add it under **Settings → Pages**.
+2. Configure DNS at your domain provider using GitHub's
+   [custom domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+   Add the domain to GitHub before changing DNS.
+3. Update `site` in `src/lib/site.ts` to the custom origin and remove the
+   `/backend-side` base for a domain served at its root. Update the path tests
+   and documentation as needed.
+4. Deploy again, check the domain and HTTPS in Pages settings, and enable
+   HTTPS enforcement when available.
+
+The workflow uses a GitHub Actions artifact, so a `public/CNAME` file is not
+required to configure the custom domain.

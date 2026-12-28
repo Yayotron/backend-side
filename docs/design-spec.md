@@ -116,9 +116,9 @@ Verified contrast (WCAG): ink/paper 13.2, mute/paper 5.65, accent on primary 5.4
 
 ## Pages
 
-**Home (`/`)**: Header, Hero, "In progress" wall of three posters (two in-progress projects and the latest note, support, with a "Latest note" sticker), "Delivered" list of `ClientRow`s, footer.
+**Home (`/`)**: Header, Hero, "In progress" wall of three posters (two in-progress projects and the latest note, support, with a "Latest note" sticker), "Client work" list of `ClientRow`s, footer.
 
-**Projects (`/projects`)**: "In progress" wall, "Delivered" list, "Ideas" grid (3 columns). Section order is fixed. The ideas caption reads "Not built yet".
+**Projects (`/projects`)**: "In progress" wall, "Client work" list, "Ideas" grid (3 columns). Section order is fixed. The ideas caption reads "Not built yet".
 
 **Project detail, in progress (`/projects/[slug]`)**: Two columns, 5fr / 7fr, no gap, full viewport height minimum. Left: solid primary panel with 40px padding, a tilted sticker (top-left, rotated -3deg), the project title at `--text-poster-page` in accent (hyphenate manually with hyphens only if the word does not fit), and the one-line pitch at the bottom. Right (56px left padding): a 30px intro paragraph, a `Panel` with the diagram, then "Targets", "Milestones", "Built with" (`Chip`s) and "Notes" (related notes, ruled list). Headings at `--text-h2-page`. Targets are goals, not measurements; label them as such when the content says so.
 
@@ -145,6 +145,10 @@ Verified contrast (WCAG): ink/paper 13.2, mute/paper 5.65, accent on primary 5.4
 - Rotated elements are decorative only; text must stay readable and must not cause horizontal overflow.
 - Diagrams and the budget bar need text alternatives.
 - Targets: Lighthouse accessibility 100, no axe violations, Largest Contentful Paint under 2.5 s on a mid-range phone profile, no layout shift from fonts.
+
+## Technology logos
+
+Technology chips show a small single-color logo before the name, in the text color. Logos are inline SVG from `src/lib/tech-logos.ts`, with no icon fonts or external requests. The visible name is the accessible text, so the logo is hidden from screen readers. A technology without a logo shows its name only. AWS services share the AWS mark. Do not add client logos.
 
 ## What this design never does
 

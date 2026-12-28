@@ -5,14 +5,14 @@ import ArchDiagram from '../components/diagrams/ArchDiagram.astro';
 import ClientRow from '../components/sections/ClientRow.astro';
 import Poster from '../components/ui/Poster.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
-import { getProjectDiagram } from '../lib/projects';
+import { getProjectDiagram, sortByOrder } from '../lib/projects';
 import { sitePath } from '../lib/site';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
   title: string;
   description: string;
-  progressCaption: string;
+  progressCaption?: string;
   inProgress: readonly CollectionEntry<'projects'>[];
   delivered: readonly CollectionEntry<'projects'>[];
   structuredData?: string;
@@ -21,7 +21,7 @@ interface Props {
 const {
   title,
   description,
-  progressCaption,
+  progressCaption = '',
   inProgress,
   delivered,
   structuredData = '',
@@ -34,7 +34,7 @@ const {
   <section class="progress" aria-label="In progress">
     <SectionHeading title="In progress" caption={progressCaption} />
     <div class="wall">
-      {inProgress.map((project) => {
+      {sortByOrder(inProgress).map((project) => {
         const { id, data } = project;
         if (data.status !== 'in-progress') return null;
         const diagram = getProjectDiagram(project);
@@ -50,34 +50,24 @@ const {
             {diagram && (
               <ArchDiagram id={`${id}-poster`} {...diagram} variant="poster" />
             )}
-            {!diagram && id === 'tracewise' && (
-              <svg
-                viewBox="0 0 640 300"
-                role="img"
-                aria-label="Illustrative ranking of telemetry attributes by storage cost"
-              >
-                <path d="M24 272H620M40 126h52v144H40zM112 164h52v106h-52zM256 198h52v72h-52zM328 97h52v173h-52zM400 217h52v53h-52zM472 150h52v120h-52zM544 179h52v91h-52z" />
-                <path class="filled" d="M184 54h52v216h-52z" />
-              </svg>
-            )}
           </Poster>
         );
       })}
-      <slot name="note" />
     </div>
   </section>
 
-  <section class="delivered" aria-label="Delivered">
+  <section class="delivered" aria-label="Client work">
     <SectionHeading
-      title="Delivered"
+      title="Client work"
       caption={`${delivered.length} projects`}
     />
     <div class="rows">
-      {delivered.map(
+      {sortByOrder(delivered).map(
         ({ id, data }) =>
           data.status === 'delivered' && (
             <ClientRow
               client={data.client.name}
+              role={data.role}
               years={data.years}
               title={data.title}
               description={data.summary}
@@ -90,8 +80,6 @@ const {
       )}
     </div>
   </section>
-
-  <slot />
 </BaseLayout>
 
 <style>
@@ -104,18 +92,6 @@ const {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--gap);
     padding: var(--space-10) var(--space-14) var(--space-18);
-  }
-
-  svg {
-    display: block;
-    width: 100%;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: var(--diagram-stroke);
-  }
-
-  .filled {
-    fill: currentColor;
   }
 
   .delivered {

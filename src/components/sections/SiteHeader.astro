@@ -1,21 +1,31 @@
 ---
 import { sitePath } from '../../lib/site';
 
-interface Props {
-  name: string;
-}
-
-const { name } = Astro.props;
+const { pathname } = Astro.url;
+const home = sitePath();
+const projects = sitePath('projects/');
+const ideas = sitePath('ideas/');
 ---
 
 <header class="container">
   <div class="header-row">
-    <a class="home-link" href={sitePath()} aria-label={`${name} home`}>
-      {name}
+    <a
+      class="home-link"
+      href={home}
+      aria-current={pathname === home ? 'page' : undefined}
+    >
+      Home
     </a>
     <nav aria-label="Main navigation">
-      <a href={sitePath('projects/')}>Projects</a>
-      <a href={sitePath('notes/')}>Notes</a>
+      <a
+        href={projects}
+        aria-current={pathname === projects ? 'page' : undefined}
+      >
+        Projects
+      </a>
+      <a href={ideas} aria-current={pathname === ideas ? 'page' : undefined}>
+        Ideas
+      </a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -28,14 +38,17 @@ const { name } = Astro.props;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-6) var(--space-20);
-    padding-block: var(--space-22);
+    margin-block: var(--space-12);
+    padding: var(--space-8) var(--space-12);
+    border: var(--border-thin);
+    background: var(--color-white);
+    box-shadow: var(--shadow-tiny);
   }
 
   nav {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-6) var(--nav-gap);
-    padding-inline-end: var(--nav-end-space);
   }
 
   a {
@@ -43,7 +56,14 @@ const { name } = Astro.props;
     text-decoration: none;
   }
 
-  nav a:hover {
+  .home-link {
+    padding: var(--space-4) var(--space-10);
+    background: var(--color-primary);
+    color: var(--color-paper);
+  }
+
+  a:hover,
+  a[aria-current='page'] {
     text-decoration: underline;
     text-decoration-thickness: var(--focus-width);
     text-underline-offset: var(--underline-offset);

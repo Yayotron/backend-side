@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { groupProjectsByStatus } from './projects';
+import { groupProjectsByStatus, sortByOrder } from './projects';
 
 describe('groupProjectsByStatus', () => {
   it('groups entries by status without changing their order within a group', () => {
@@ -25,5 +25,16 @@ describe('groupProjectsByStatus', () => {
       'in-progress': [],
       idea: [],
     });
+  });
+});
+
+describe('sortByOrder', () => {
+  it('sorts by the order field without changing the input', () => {
+    const second = { data: { order: 2 } };
+    const first = { data: { order: 1 } };
+    const input = [second, first];
+
+    expect(sortByOrder(input)).toEqual([first, second]);
+    expect(input).toEqual([second, first]);
   });
 });

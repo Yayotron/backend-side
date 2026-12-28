@@ -1,10 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
 
-import {
-  gatewayDescription,
-  gatewayEdges,
-  gatewayNodes,
-} from './component-examples';
 import type { DiagramEdge, DiagramNode } from './diagram';
 
 type Status = CollectionEntry<'projects'>['data']['status'];
@@ -17,19 +12,9 @@ interface ProjectDiagram {
 }
 
 export function getProjectDiagram({
-  id,
   data,
 }: CollectionEntry<'projects'>): ProjectDiagram | undefined {
-  if (data.status !== 'in-progress') return undefined;
-  if (data.diagram) return data.diagram;
-  if (id !== 'model-gateway') return undefined;
-
-  return {
-    title: 'Illustrative Model gateway architecture',
-    description: gatewayDescription,
-    nodes: gatewayNodes,
-    edges: gatewayEdges,
-  };
+  return data.status === 'in-progress' ? data.diagram : undefined;
 }
 
 export function groupProjectsByStatus<T extends { data: { status: Status } }>(
@@ -46,4 +31,13 @@ export function groupProjectsByStatus<T extends { data: { status: Status } }>(
   }
 
   return grouped;
+}
+
+export function sortByOrder<T extends { data: object }>(
+  projects: readonly T[],
+): T[] {
+  const orderOf = ({ data }: T): number =>
+    'order' in data && typeof data.order === 'number' ? data.order : 0;
+
+  return [...projects].sort((a, b) => orderOf(a) - orderOf(b));
 }

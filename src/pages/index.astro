@@ -2,56 +2,36 @@
 import { getCollection } from 'astro:content';
 
 import Hero from '../components/sections/Hero.astro';
-import Poster from '../components/ui/Poster.astro';
 import ProjectListing from '../layouts/ProjectListing.astro';
-import {
-  formatNoteDate,
-  getNotePath,
-  getPublishedNotes,
-  getReadingTime,
-} from '../lib/notes';
 import { groupProjectsByStatus } from '../lib/projects';
 import { site, sitePath } from '../lib/site';
 
 const projects = groupProjectsByStatus(await getCollection('projects'));
-const [latestNote] = getPublishedNotes(await getCollection('notes'));
-const readingTime = getReadingTime(latestNote?.body ?? '');
-const latestDescription = latestNote
-  ? `${latestNote.data.summary} ${formatNoteDate(latestNote.data.date)}${readingTime ? ` · ${readingTime} min read` : ''}`
-  : 'The latest note will appear here once it is published.';
 const person = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Víctor Mars Mindiola',
-  jobTitle: 'Backend and cloud architect',
+  jobTitle: 'Software Architect / DevOps',
   url: new URL(sitePath(), site).href,
-  sameAs: ['https://github.com/Yayotron'],
+  sameAs: [
+    'https://github.com/Yayotron',
+    'https://www.linkedin.com/in/yayotron/',
+  ],
 });
 ---
 
 <ProjectListing
   title="Víctor Mars | Portfolio"
   description="Backend and cloud architecture projects by Víctor Mars."
-  progressCaption="Posters for what I am building now"
   inProgress={projects['in-progress']}
   delivered={projects.delivered}
   structuredData={person}
 >
   <Hero
     slot="intro"
-    nameLines={['Víctor', 'Mars']}
-    description="A portfolio of backend and cloud architecture, from delivered projects to early ideas."
-    role="Backend and cloud architect"
-    caption="TODO: Confirm current role and location"
-  />
-  <Poster
-    slot="note"
-    id="latest-note"
-    title={latestNote?.data.title ?? 'TODO: Latest note'}
-    description={latestDescription}
-    href={latestNote ? getNotePath(latestNote.id) : ''}
-    variant="support"
-    kind="note"
-    sticker="Latest note"
+    name="Víctor Mars"
+    description="I specialize in optimizing the throughput and performance of distributed systems while reducing its cost. Here's some of my previous work"
+    role="Software Architect / DevOps"
+    caption="Open to consulting and collaboration"
   />
 </ProjectListing>
